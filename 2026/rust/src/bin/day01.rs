@@ -1,8 +1,8 @@
 use std::{collections::HashMap, println };
 
 fn main() {
-    // let input = include_str!("../../../01/example-01.txt");
-    let input = include_str!("../../../01/input-01.txt");
+    // let input = include_str!("../../../example-01.txt");
+    let input = include_str!("../../../input-01.txt");
     solution(input);
 
 }
