@@ -251,3 +251,10 @@ DerivedDataCache/
 .vs/
 
 # End of https://www.toptal.com/developers/gitignore/api/visualstudio,csharp
+
+
+
+# Rust
+**/target/
+!**/src/bin/
+!**/src/bin/*.rs

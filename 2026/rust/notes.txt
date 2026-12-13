@@ -1,0 +1,11 @@
+HashMap ---------------
+
+hashmap
+  .entry(key)
+  .or_insert(value);
+
+string ------------
+
+input
+  .lines()
+  .collect();
