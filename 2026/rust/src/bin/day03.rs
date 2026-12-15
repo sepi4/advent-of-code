@@ -25,17 +25,16 @@ fn main() {
 // #######
 // #######
 // #######";
-    part1(input);
-    part2(input);
-}
-
-fn part1(input: &str) {
-
     let lines: Vec<Vec<char>> = input
         .lines()
         .map(|x| x.chars().collect())
         .collect();
 
+    part1(&lines);
+    part2(&lines);
+}
+
+fn part1(lines: &Vec<Vec<char>>) {
     let mut amount = 0;
 
     // start from small square
@@ -58,8 +57,25 @@ fn part1(input: &str) {
             }
         }
     }
-    println!("part1: {}", amount)
+    // println!("part1: {}", amount)
 }
 
-fn part2(input: &str) {
+fn part2(lines: &Vec<Vec<char>>) {
+    let mut amount = 0;
+
+    // start from small square
+    // select "rotation level", how much vertical and how much horizontal
+    // go through all lines
+    // make square bigger
+    let height = lines.len();
+    let width = lines[0].len();
+    for square_size in 1..height {
+        println!("square_size={}", square_size);
+        for dx in 0..square_size {
+            let dy = square_size - dx;
+            // let dx = square_size;
+            println!("dy={}, dx={}", dy, dx);
+        }
+        println!("\n");
+    }
 }
