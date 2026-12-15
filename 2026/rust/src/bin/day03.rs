@@ -12,11 +12,11 @@ fn main() {
 // .....
 // #.#.#";
 
-    let input = "#####
-#####
-#####
-#####
-#####";
+//     let input = "#####
+// #####
+// #####
+// #####
+// #####";
 
 // let input = "#######
 // #######
@@ -30,7 +30,7 @@ fn main() {
         .map(|x| x.chars().collect())
         .collect();
 
-    part1(&lines);
+    // part1(&lines);
     part2(&lines);
 }
 
@@ -67,15 +67,48 @@ fn part2(lines: &Vec<Vec<char>>) {
     // select "rotation level", how much vertical and how much horizontal
     // go through all lines
     // make square bigger
-    let height = lines.len();
-    let width = lines[0].len();
-    for square_size in 1..height {
-        println!("square_size={}", square_size);
-        for dx in 0..square_size {
-            let dy = square_size - dx;
-            // let dx = square_size;
-            println!("dy={}, dx={}", dy, dx);
+    let height = lines.len() as isize;
+    let width = lines[0].len() as isize;
+    for size in 1..height {
+        for dx in 0..size {
+            let dy = size - dx;
+
+            let arr = [
+                [dy, dx,],
+                [-dx, dy,],
+                [-dy, -dx,],
+                [dx, -dy,],
+            ];
+            for sy in 0..height {
+                for sx in 0..width {
+                    let mut y = sy;
+                    let mut x = sx;
+                    let mut ok = true;
+                    for [a, b] in arr {
+                        y += a;
+                        x += b;
+                        let value = lines
+                            .get(y as usize)
+                            .and_then(|row| row.get(x as usize));
+                        match value {
+                            Some(v) => {
+                                if *v != '#' {
+                                    ok = false;
+                                    break;
+                                }
+                            },
+                            None => {
+                                    ok = false;
+                                    break;
+                            },
+                        }
+                    }
+                    if ok {
+                        amount += 1;
+                    }
+                }
+            }
         }
-        println!("\n");
     }
+    println!("{}", amount);
 }
